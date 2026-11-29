@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Mediciones y presupuestos para estudios de arquitectura. Calcula cuánto os cuesta cada presupuesto y mira ejemplos de los planos de medición que entrego.">
+<meta name="description" content="Mediciones y presupuestos para estudios de arquitectura. Calcula cuánto os cuesta cada presupuesto y mira ejemplos de los planos de medición y del modelo 3D ligado al presupuesto que entrego.">
 <title>Mediciones Borja Pérez</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +110,16 @@ header.top{padding-block:20px;display:flex;justify-content:space-between;align-i
 .viewer-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--muted)}
 .viewer-foot a{color:var(--ink);font-weight:500}
 @media (max-width:560px){.tabs{gap:6px}.tab{grid-template-columns:1fr;padding:8px}.tab img{display:none}.tab small{display:none}}
+/* modelo 3D */
+.m3d{display:block;margin-top:28px;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--paper);text-decoration:none;color:inherit;position:relative}
+.m3d img{display:block;width:100%;height:auto}
+.m3d .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--tape);color:var(--tape-ink);font:700 1rem/1 var(--body);padding:14px 20px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap}
+.m3d:hover .play{filter:brightness(1.05)}
+.m3d:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.m3d-list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.m3d-list li{display:grid;gap:6px;align-content:start;padding-top:14px;border-top:2px solid var(--ink)}
+.m3d-list p{color:var(--muted)}
+.deliv-wide{grid-column:1/-1}
 /* servicio: misma paleta que el resto, estructura de entrada → entrega */
 .svc{display:grid;gap:32px}
 .svc-title{font-size:clamp(2rem,5vw,3.4rem);font-weight:850;max-width:22ch}
@@ -236,6 +246,11 @@ footer{padding-block:28px 96px;color:var(--muted);font-size:.85rem;border-top:1p
           <p>Antes de empezar, en 24 horas. Sin sorpresas para tu estudio.</p>
           <div class="fmt"><span>24 h</span></div>
         </article>
+        <article class="deliv deliv-wide">
+          <h3>Modelo 3D ligado al presupuesto <span class="eyebrow" style="vertical-align:.2em;margin-left:6px">Nuevo</span></h3>
+          <p>El edificio en 3D en una página web, sin instalar nada. Cada elemento lleva su partida, su medición y su importe: tocas un muro y ves qué es, cuánto mide y cuánto cuesta. Sirve para revisar el presupuesto y para enseñárselo a tu cliente.</p>
+          <div class="fmt"><span>WEB</span><span>OPCIONAL</span></div>
+        </article>
       </div>
     </div>
     <div class="vs" role="table" aria-label="Medir en el estudio frente a encargármelo">
@@ -262,6 +277,22 @@ footer{padding-block:28px 96px;color:var(--muted);font-size:.85rem;border-top:1p
     <div class="viewer-foot"><span>Ejemplo de una vivienda unifamiliar.</span></div>
   </section>
 
+  <section id="modelo-3d">
+    <div class="eyebrow">Nuevo · Modelo 3D</div>
+    <h2 style="margin-top:12px">El presupuesto, también en <span class="mark">3D</span>.</h2>
+    <p style="color:var(--muted);margin-top:14px">Si lo pides, modelo el proyecto con los mismos planos que uso para medir, y cada elemento queda unido a su partida del presupuesto. Se abre en el navegador, en el ordenador o en el móvil, y se puede mandar con un enlace.</p>
+    <a class="m3d" href="modelo-3d.html" target="_blank" rel="noopener">
+      <img src="modelo-3d.jpg" alt="Visor 3D de una vivienda unifamiliar: a la izquierda el presupuesto por capítulos con sus importes; a la derecha el modelo del edificio con fachadas, carpinterías, cubierta y piscina" width="1440" height="860" loading="lazy">
+      <span class="play">Abrir el modelo de ejemplo →</span>
+    </a>
+    <div class="viewer-foot"><span>Ejemplo de una vivienda unifamiliar. Mejor en ordenador.</span><a href="modelo-3d.html" target="_blank" rel="noopener">Abrir en pantalla completa</a></div>
+    <ul class="m3d-list">
+      <li><h3>Cada elemento, su partida</h3><p>Al tocar un elemento ves su partida, su medición y su importe. Al elegir una partida se resaltan todos sus elementos en el edificio.</p></li>
+      <li><h3>Despiece por capas</h3><p>Fachadas, cubiertas y suelos se abren capa a capa, y cada capa tiene su ficha.</p></li>
+      <li><h3>Por dentro y por plantas</h3><p>Puedes recorrerlo por dentro, verlo por plantas o cortarlo en sección.</p></li>
+    </ul>
+  </section>
+
   <section>
     <div class="two">
       <div>
@@ -280,7 +311,7 @@ footer{padding-block:28px 96px;color:var(--muted);font-size:.85rem;border-top:1p
     <ol class="steps">
       <li><h3>Me envías la documentación</h3><p>Planos, memoria y lo que tengas de calidades.</p></li>
       <li><h3>Precio y plazo cerrados</h3><p>Te los doy en 24 horas, sin compromiso.</p></li>
-      <li><h3>Recibes el presupuesto</h3><p>Mediciones y presupuesto en BC3 y PDF, y planos de medición en DWG y PDF.</p></li>
+      <li><h3>Recibes el presupuesto</h3><p>Mediciones y presupuesto en BC3 y PDF, planos de medición en DWG y PDF y, si lo pides, el modelo 3D.</p></li>
       <li><h3>Ajustes hasta cerrar</h3><p>Si cambia el proyecto, actualizo las partidas afectadas.</p></li>
     </ol>
   </section>
